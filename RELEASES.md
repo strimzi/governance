@@ -13,7 +13,31 @@ There is also a [roadmap](https://github.com/orgs/strimzi/projects/1) to describ
 Other Strimzi components don't have a specific release cycle.
 New releases are decided on a case-by-case basis depending on the new features added, bugs and vulnerabilities fixed.
 
+## Supported Versions
+
+The Strimzi project supports the latest minor release of each component.
+When a new minor version is released, the previous version is generally considered end-of-life.
+The project does not provide Long-Term Support (LTS) releases.
+
+In exceptional cases, such as critical bugs or security vulnerabilities (CVEs), a patch release may be provided for the immediately previous minor release at the maintainers' discretion.
+Older releases do not receive patches.
+
+## Security Releases
+
+Security vulnerabilities are handled according to the project's [Security Policy](https://github.com/strimzi/governance/security/policy).
+Depending on severity, fixes are provided either as a patch release of the current minor version or as part of the next minor release.
+
+Vulnerabilities should be reported privately by emailing cncf-strimzi-maintainers@lists.cncf.io.
+
 ## Release Process
+
+Development happens on the `main` branch.
+When a new minor release is ready, a release branch is created from `main` following the `release-<Major>.<Minor>.x` naming convention (e.g. `release-1.0.x`).
+After branching, `main` is updated to the next development version.
+
+Release Candidates are tagged from the release branch with an `-rc<N>` suffix (e.g. `1.0.0-rc1`).
+Final releases are tagged without a suffix (e.g. `1.0.0`).
+Any subsequent patch releases (e.g. `1.0.1`) are also tagged from the same release branch.
 
 Most of the Strimzi components have documentation about how to make a new release.
 For example, the release process for the cluster operator is described [here](https://github.com/strimzi/strimzi-kafka-operator/blob/main/development-docs/RELEASE.md).
@@ -21,7 +45,13 @@ For example, the release process for the cluster operator is described [here](ht
 Before an official release, at least one Release Candidate (RC) is built for testing.
 More RCs can follow the first one if new bugs are found along the way.
 The Release Candidates are announced on the Slack channel and Strimzi user CNCF mailing list, so that the community can test before the final release.
-The maintainers provides 2-3 days to the community for testing and, if no objections are raised, the final release is announced.
+The maintainers provide 2-3 days to the community for testing and, if no objections are raised, the final release is announced.
+
+## Release Artifacts
+
+Each Strimzi component release is published as a GitHub Release in the corresponding repository.
+Depending on the component, release artifacts may include container images (published to the [Strimzi organization on Quay.io](https://quay.io/organization/strimzi)), installation YAML files, and Helm charts.
+The specific artifacts for each component are documented in its own repository.
 
 ## Keeping Track Of Changes
 
@@ -51,6 +81,11 @@ The notice period between deprecation and removal is defined on a case-by-case b
 New features may be added through [feature gates](https://github.com/strimzi/proposals/blob/main/022-feature-gates.md).
 It means that the feature is disabled by default at the beginning but users can start trying it by enabling the corresponding gate.
 Even in this case, we describe the plan about when that feature will be enabled by default and removed from the "feature gate".
+
+## Kubernetes Support
+
+Each Strimzi cluster operator release is tested on a range of Kubernetes versions.
+The table of supported Kubernetes versions for each release is available on the [Strimzi downloads page](https://strimzi.io/downloads/).
 
 ## Apache Kafka Support
 
