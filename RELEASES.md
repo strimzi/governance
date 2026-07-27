@@ -19,7 +19,7 @@ The Strimzi project supports the latest minor release of each component.
 When a new minor version is released, the previous version is generally considered end-of-life.
 The project does not provide Long-Term Support (LTS) releases.
 
-In exceptional cases, such as critical bugs or security vulnerabilities (CVEs), a patch release may be provided for the immediately previous minor release at the maintainers' discretion.
+In exceptional cases, such as critical bugs or security vulnerabilities (CVEs), a patch release may be provided for the older minor release at the maintainers' discretion.
 
 ## Security Releases
 
