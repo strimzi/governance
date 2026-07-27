@@ -20,7 +20,6 @@ When a new minor version is released, the previous version is generally consider
 The project does not provide Long-Term Support (LTS) releases.
 
 In exceptional cases, such as critical bugs or security vulnerabilities (CVEs), a patch release may be provided for the immediately previous minor release at the maintainers' discretion.
-Older releases do not receive patches.
 
 ## Security Releases
 
@@ -50,7 +49,13 @@ The maintainers provide 2-3 days to the community for testing and, if no objecti
 ## Release Artifacts
 
 Each Strimzi component release is published as a GitHub Release in the corresponding repository.
-Depending on the component, release artifacts may include container images (published to the [Strimzi organization on Quay.io](https://quay.io/organization/strimzi)), installation YAML files, and Helm charts.
+Depending on the component, release artifacts may include container images, Maven artifacts, installation YAML files, and Helm charts.
+The specific artifacts might be published in a different way. For example:
+
+* Container images will be published to the container registries used by Strimzi.
+* Maven artifacts are released to Maven repositories used by Strimzi.
+* Archives, YAML files, and Helm charts are attached to the GitHub release.
+
 The specific artifacts for each component are documented in its own repository.
 
 ## Keeping Track Of Changes
@@ -84,7 +89,7 @@ Even in this case, we describe the plan about when that feature will be enabled 
 
 ## Kubernetes Support
 
-Each Strimzi cluster operator release is tested on a range of Kubernetes versions.
+Each Strimzi operators release is tested on a range of Kubernetes versions.
 The table of supported Kubernetes versions for each release is available on the [Strimzi downloads page](https://strimzi.io/downloads/).
 
 ## Apache Kafka Support
